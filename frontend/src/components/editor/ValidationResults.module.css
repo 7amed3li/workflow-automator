@@ -1,0 +1,200 @@
+.container {
+    background: var(--surface-1);
+    border: 1px solid var(--glass-border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.icon {
+    color: var(--primary);
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.statusCard {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.statusCard.success {
+    background: rgba(0, 255, 148, 0.1);
+    border: 2px solid rgba(0, 255, 148, 0.3);
+    color: var(--success);
+}
+
+.statusCard.error {
+    background: rgba(255, 47, 47, 0.1);
+    border: 2px solid rgba(255, 47, 47, 0.3);
+    color: var(--error);
+}
+
+.statusCard h3 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.25rem;
+}
+
+.statusCard p {
+    margin: 0;
+    opacity: 0.8;
+    font-size: 0.875rem;
+}
+
+.progressSection {
+    background: var(--surface-2);
+    border: 1px solid var(--glass-border);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.progressHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.progressText {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.progressBar {
+    height: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    transition: width 0.5s ease-out;
+}
+
+.section {
+    margin-bottom: 1.5rem;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.sectionHeader h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.errorIcon {
+    color: var(--error);
+}
+
+.warningIcon {
+    color: #FFA500;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.errorItem {
+    background: rgba(255, 47, 47, 0.1);
+    border: 1px solid rgba(255, 47, 47, 0.2);
+    color: #ff8080;
+}
+
+.warningItem {
+    background: rgba(255, 165, 0, 0.1);
+    border: 1px solid rgba(255, 165, 0, 0.2);
+    color: #ffb84d;
+}
+
+.rulesList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ruleItem {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--glass-border);
+    transition: all 0.2s;
+}
+
+.ruleItem:hover {
+    transform: translateX(4px);
+}
+
+.rulePassed {
+    background: rgba(0, 255, 148, 0.05);
+    border-color: rgba(0, 255, 148, 0.2);
+}
+
+.ruleFailed {
+    background: rgba(255, 47, 47, 0.05);
+    border-color: rgba(255, 47, 47, 0.2);
+}
+
+.ruleIcon {
+    flex-shrink: 0;
+}
+
+.rulePassed .ruleIcon {
+    color: var(--success);
+}
+
+.ruleFailed .ruleIcon {
+    color: var(--error);
+}
+
+.ruleContent {
+    flex: 1;
+}
+
+.ruleContent strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.ruleContent p {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: #9ca3af;
+}

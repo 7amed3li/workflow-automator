@@ -1,0 +1,108 @@
+.node {
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: rgba(20, 20, 20, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.node:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.selected {
+    border-color: #7B2FF7;
+    box-shadow: 0 0 0 2px rgba(123, 47, 247, 0.2);
+}
+
+.start {
+    border-left: 4px solid #00FF94;
+}
+
+.end {
+    border-left: 4px solid #FF2F2F;
+}
+
+.normal {
+    border-left: 4px solid #7B2FF7;
+}
+
+.highlighted {
+    animation: pulse 2s infinite;
+    z-index: 10;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 229, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 229, 255, 0);
+    }
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.label {
+    flex: 1;
+    font-weight: 500;
+}
+
+.handle {
+    width: 8px !important;
+    height: 8px !important;
+    background: #7B2FF7 !important;
+    border: 2px solid #fff !important;
+}
+
+.handleTop {
+    top: -4px !important;
+}
+
+.handleBottom {
+    bottom: -4px !important;
+}
+
+.deleteButton {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    background: #FF2F2F;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 20;
+    transition: transform 0.2s;
+}
+
+.deleteButton:hover {
+    transform: scale(1.1);
+    background: #ff4d4d;
+}

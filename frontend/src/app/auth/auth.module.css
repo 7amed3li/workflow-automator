@@ -1,0 +1,114 @@
+/* Auth Container */
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(to bottom, #0a0a0f 0%, #1a1a2e 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: radial-gradient(ellipse at top, rgba(123, 47, 247, 0.15), transparent 50%),
+        radial-gradient(ellipse at bottom right, rgba(0, 200, 255, 0.1), transparent 50%);
+    pointer-events: none;
+}
+
+/* Background Effects */
+.background {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.blob1,
+.blob2 {
+    display: none;
+}
+
+/* Content */
+.content {
+    width: 100%;
+    max-width: 420px;
+    z-index: 10;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo {
+    width: 3.5rem;
+    height: 3.5rem;
+    background: linear-gradient(135deg, #7B2FF7, #00C8FF);
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 8px 24px rgba(123, 47, 247, 0.3);
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 0.5rem 0;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+}
+
+/* Form */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Error Message */
+.error {
+    padding: 0.875rem 1rem;
+    background: rgba(255, 47, 47, 0.1);
+    border: 1px solid rgba(255, 47, 47, 0.3);
+    border-radius: 0.5rem;
+    color: #ff6b6b;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.link {
+    color: #00C8FF;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.link:hover {
+    color: #7B2FF7;
+}
