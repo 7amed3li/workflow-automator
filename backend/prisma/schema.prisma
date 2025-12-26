@@ -1,0 +1,225 @@
+// Prisma Schema - İş Akışı Otomasyonu Sistemi
+// Türk Üniversiteleri ve Şirketleri için
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+
+}
+
+// Kullanıcı Tablosu
+model Kullanici {
+  id            String        @id @default(uuid())
+  email         String        @unique
+  sifre         String        // Bcrypt ile hashlenmiş
+  adSoyad       String
+  rol           String        @default("kullanici") // "admin" veya "kullanici"
+  aktif         Boolean       @default(true)
+  
+  // İlişkiler
+  isAkislari    IsAkisi[]
+  
+  // Zaman damgaları
+  olusturulmaTarihi DateTime  @default(now())
+  guncellemeTarihi  DateTime  @updatedAt
+  silinmeTarihi     DateTime? // Soft delete
+  
+  @@map("kullanicilar")
+}
+
+// İş Akışı Tablosu
+model IsAkisi {
+  id              String   @id @default(uuid())
+  ad              String
+  aciklama        String?
+  durum           String   @default("taslak") // "taslak", "aktif", "arsivlendi"
+  alfabe          String[] @default([]) // Σ Alphabet symbols
+  
+  // Kullanıcı ilişkisi
+  kullaniciId     String?
+  kullanici       Kullanici? @relation(fields: [kullaniciId], references: [id], onDelete: Cascade)
+  
+  // İlişkiler
+  durumlar        Durum[]
+  gecisler        Gecis[]
+  dogrulamaLoglari DogrulamaSonucu[]
+  simulasyonLoglari SimulasyonLog[]
+  versiyonlar     IsAkisiVersiyon[]
+  disaAktarimlar  DisaAktarimGecmisi[]
+  
+  // Zaman damgaları
+  olusturulmaTarihi DateTime  @default(now())
+  guncellemeTarihi  DateTime  @updatedAt
+  silinmeTarihi     DateTime? // Soft delete
+  
+  @@map("is_akislari")
+}
+
+// Durum Tablosu (State)
+model Durum {
+  id              String   @id @default(uuid())
+  ad              String
+  tip             String   // "baslangic", "ara", "bitis"
+  aciklama        String?
+  renk            String?  @default("#3B82F6") // Görsel temsil için
+  pozisyonX       Float?   // React Flow için
+  pozisyonY       Float?   // React Flow için
+  // İş akışı ilişkisi
+  isAkisiId       String
+  isAkisi         IsAkisi  @relation(fields: [isAkisiId], references: [id], onDelete: Cascade)
+  
+  // Geçiş ilişkileri
+  cikisGecisleri  Gecis[]  @relation("KaynakDurum")
+  girisGecisleri  Gecis[]  @relation("HedefDurum")
+  
+  // Zaman damgaları
+  olusturulmaTarihi DateTime  @default(now())
+  guncellemeTarihi  DateTime  @updatedAt
+  silinmeTarihi     DateTime? // Soft delete
+  
+  @@map("durumlar")
+}
+
+// Geçiş Tablosu (Transition)
+model Gecis {
+  id              String   @id @default(uuid())
+  ad              String
+  olay            String   // Tetikleyici olay
+  kosul           String?  // Opsiyonel koşul (JSON formatında)
+  oncelik         Int      @default(0)
+  
+  // İş akışı ilişkisi
+  isAkisiId       String
+  isAkisi         IsAkisi  @relation(fields: [isAkisiId], references: [id], onDelete: Cascade)
+  
+  // Kaynak ve hedef durum ilişkileri
+  kaynakDurumId   String
+  kaynakDurum     Durum    @relation("KaynakDurum", fields: [kaynakDurumId], references: [id], onDelete: Cascade)
+  
+  hedefDurumId    String
+  hedefDurum      Durum    @relation("HedefDurum", fields: [hedefDurumId], references: [id], onDelete: Cascade)
+  
+  // Zaman damgaları
+  olusturulmaTarihi DateTime  @default(now())
+  guncellemeTarihi  DateTime  @updatedAt
+  silinmeTarihi     DateTime? // Soft delete
+  
+  @@map("gecisler")
+}
+
+// Doğrulama Sonucu Tablosu
+model DogrulamaSonucu {
+  id              String   @id @default(uuid())
+  
+  // İş akışı ilişkisi
+  isAkisiId       String
+  isAkisi         IsAkisi  @relation(fields: [isAkisiId], references: [id], onDelete: Cascade)
+  
+  // Doğrulama detayları
+  gecerli         Boolean
+  hatalar         String   // JSON formatında hata listesi
+  uyarilar        String?  // JSON formatında uyarı listesi
+  kuralSonuclari  String   // JSON formatında 12 kural sonucu
+  
+  // Zaman damgaları
+  olusturulmaTarihi DateTime  @default(now())
+  guncellemeTarihi  DateTime  @updatedAt
+  silinmeTarihi     DateTime? // Soft delete
+  
+  @@map("dogrulama_sonuclari")
+}
+
+// Simülasyon Log Tablosu
+model SimulasyonLog {
+  id              String   @id @default(uuid())
+  
+  // İş akışı ilişkisi
+  isAkisiId       String
+  isAkisi         IsAkisi  @relation(fields: [isAkisiId], references: [id], onDelete: Cascade)
+  
+  // Simülasyon detayları
+  basarili        Boolean
+  baslangicDurumu String
+  bitisDurumu     String?
+  izlenenYol      String   // JSON formatında durum dizisi
+  kullanilanOlaylar String // JSON formatında olay listesi
+  hataMesaji      String?
+  sureMilisaniye  Int?
+  
+  // Zaman damgaları
+  olusturulmaTarihi DateTime  @default(now())
+  guncellemeTarihi  DateTime  @updatedAt
+  silinmeTarihi     DateTime? // Soft delete
+  
+  @@map("simulasyon_loglari")
+}
+
+// İş Akışı Versiyon Tablosu
+model IsAkisiVersiyon {
+  id              String   @id @default(uuid())
+  
+  // İş akışı ilişkisi
+  isAkisiId       String
+  isAkisi         IsAkisi  @relation(fields: [isAkisiId], references: [id], onDelete: Cascade)
+  
+  // Versiyon detayları
+  versiyonNumarasi Int
+  aciklama        String?
+  anlikGoruntu    String   // Tam JSON snapshot: metadata, durumlar, geçişler, doğrulama
+  etiket          String?  // Örn: "v1.0", "production", "test"
+  
+  // Zaman damgaları
+  olusturulmaTarihi DateTime  @default(now())
+  guncellemeTarihi  DateTime  @updatedAt
+  silinmeTarihi     DateTime? // Soft delete
+  
+  @@map("is_akisi_versiyonlari")
+}
+
+// Dışa Aktarım Geçmişi Tablosu
+model DisaAktarimGecmisi {
+  id              String   @id @default(uuid())
+  
+  // İş akışı ilişkisi
+  isAkisiId       String
+  isAkisi         IsAkisi  @relation(fields: [isAkisiId], references: [id], onDelete: Cascade)
+  
+  // Dışa aktarım detayları
+  format          String   // "PDF", "JSON", "CSV", "PNG"
+  dosyaYolu       String?
+  dosyaBoyutu     Int?     // Byte cinsinden
+  basarili        Boolean  @default(true)
+  hataMesaji      String?
+  
+  // Zaman damgaları
+  olusturulmaTarihi DateTime  @default(now())
+  guncellemeTarihi  DateTime  @updatedAt
+  silinmeTarihi     DateTime? // Soft delete
+  
+  @@map("disa_aktarim_gecmisi")
+}
+
+// Hata Log Tablosu
+model HataLog {
+  id              String   @id @default(uuid())
+  
+  // Hata detayları
+  seviye          String   // "BILGI", "UYARI", "HATA", "KRITIK"
+  mesaj           String
+  yigin           String?  // Stack trace
+  kaynak          String?  // Hangi servis/controller
+  kullaniciId     String?
+  istekYolu       String?  // HTTP request path
+  istekMetodu     String?  // GET, POST, etc.
+  
+  // Zaman damgaları
+  olusturulmaTarihi DateTime  @default(now())
+  guncellemeTarihi  DateTime  @updatedAt
+  silinmeTarihi     DateTime? // Soft delete
+  
+  @@map("hata_loglari")
+}
